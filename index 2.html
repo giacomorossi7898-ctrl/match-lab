@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MATCH LAB</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#65d6a5;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2e,var(--bg) 260px);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;max-width:1000px;margin:auto}h1{font-size:29px;letter-spacing:1.5px;margin:0}header p{color:var(--muted);margin:7px 0 0}
+main{max-width:1000px;margin:auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+button,select{font:inherit}button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:12px;white-space:nowrap}
+button.active{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:700}
+.panel{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:17px;padding:17px;margin:0 0 14px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.muted,.note{color:var(--muted)}.note{font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:var(--panel2);padding:13px;border-radius:13px}.stat b{display:block;font-size:23px;margin-top:5px}
+select{width:100%;padding:12px;border-radius:11px;background:var(--panel2);color:var(--text);border:1px solid var(--line);margin:5px 0 12px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.tag{display:inline-block;background:#233b37;color:#8ce5bd;padding:5px 8px;border-radius:8px;font-size:11px}
+.hidden{display:none}.team{font-weight:650}.bar{height:7px;background:#263650;border-radius:10px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--accent)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
+@media(max-width:480px){h1{font-size:25px}.panel{padding:14px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1> MATCH LAB</h1><p>Laboratorio di analisi e statistiche calcistiche</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="home">Panoramica</button>
+<button data-tab="match">Analisi partita</button>
+<button data-tab="models">Modelli</button>
+<button data-tab="leagues">Campionati</button>
+</nav>
+<section id="home" class="view">
+<div class="panel"><span class="tag">VERSIONE ADVANCED · DEMO</span><h2 style="margin-top:12px">Benvenuto in MATCH LAB</h2><p class="muted">Uno spazio per confrontare squadre, leggere indicatori e capire come funzionano i modelli statistici.</p></div>
+<div class="grid">
+<div class="stat"><span class="muted">Campionati</span><b>5</b></div>
+<div class="stat"><span class="muted">Squadre demo</span><b>50</b></div>
+<div class="stat"><span class="muted">Indicatori</span><b>6</b></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>Come usare il laboratorio</h2><p>1. Scegli un campionato.<br>2. Apri Analisi partita.<br>3. Seleziona due squadre e confronta i dati dimostrativi.<br>4. Consulta la scheda Modelli per capire gli indicatori.</p><p class="note">I numeri mostrati sono simulati a scopo didattico: non sono risultati reali, aggiornamenti live o previsioni.</p></div>
+</section>
+<section id="match" class="view hidden">
+<div class="panel"><h2>Confronto tra squadre</h2>
+<label for="league">Campionato</label><select id="league"></select>
+<div class="row"><div><label for="homeTeam">Squadra A</label><select id="homeTeam"></select></div><div><label for="awayTeam">Squadra B</label><select id="awayTeam"></select></div></div>
+<div id="comparison"></div></div>
+</section>
+<section id="models" class="view hidden">
+<div class="panel"><h2>Modelli statistici</h2>
+<h3>Distribuzione di Poisson</h3><p class="muted">Modello matematico usato per descrivere il numero di eventi in un intervallo, per esempio i gol segnati. È utile per studiare distribuzioni, non per garantire risultati.</p>
+<h3>Indice Elo</h3><p class="muted">Sistema di valutazione che aggiorna un punteggio in base alla forza relativa degli avversari e agli esiti osservati.</p>
+<h3>Forma recente</h3><p class="muted">Sintesi delle prestazioni in un periodo definito. Va letta insieme alla qualità degli avversari e al contesto.</p>
+<h3>Attacco e difesa</h3><p class="muted">Gol fatti e subiti medi aiutano a descrivere il rendimento, ma non spiegano da soli tutta una partita.</p>
+<h3>Limiti dei dati</h3><p class="muted">Campione, infortuni, calendario e casualità possono influenzare le statistiche. Un modello è una semplificazione della realtà.</p>
+</div></section>
+<section id="leagues" class="view hidden"><div class="panel"><h2>Campionati disponibili</h2><div id="leagueList"></div><p class="note">Le squadre elencate sono esempi dimostrativi. Non rappresentano classifiche aggiornate.</p></div></section>
+<footer>MATCH LAB · Prototipo didattico · Dati simulati</footer>
+</main>
+<script>
+const data={
+"Serie A":["Inter","Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina","Bologna","Torino"],
+"Premier League":["Arsenal","Liverpool","Manchester City","Manchester United","Chelsea","Tottenham","Newcastle","Aston Villa","Brighton","West Ham"],
+"La Liga":["Real Madrid","Barcelona","Atletico Madrid","Girona","Sevilla","Real Sociedad","Valencia","Villarreal","Athletic Bilbao","Real Betis"],
+"Bundesliga":["Bayern Monaco","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Stuttgart","Eintracht Francoforte","Wolfsburg","Friburgo","Hoffenheim","Werder Brema"],
+"Ligue 1":["Paris Saint-Germain","Monaco","Marsiglia","Lille","Lione","Nizza","Lens","Rennes","Nantes","Strasburgo"]
+};
+const metrics={"Inter":[2.0,.8,15,7,62,8],"Milan":[1.8,1.1,13,9,58,7],"Juventus":[1.5,.7,11,6,54,8],"Napoli":[1.7,1.2,12,10,57,6],"Roma":[1.6,1.0,12,8,55,7],"Lazio":[1.4,1.1,10,9,53,6],"Atalanta":[1.9,1.2,14,9,59,7],"Fiorentina":[1.5,1.1,11,9,57,6],"Bologna":[1.4,.9,10,7,56,8],"Torino":[1.1,1.0,8,8,49,6]};
+function vals(t){if(metrics[t])return metrics[t];let n=[...t].reduce((a,c)=>a+c.charCodeAt(0),0);return [1.1+(n%10)/10,.7+(n%6)/10,8+n%8,5+n%6,48+n%15,5+n%4]}
+const league=document.querySelector('#league'),a=document.querySelector('#homeTeam'),b=document.querySelector('#awayTeam');
+Object.keys(data).forEach(x=>league.add(new Option(x,x)));
+function fill(){let teams=data[league.value];[a,b].forEach((s,i)=>{s.innerHTML='';teams.forEach(t=>s.add(new Option(t,t)));s.selectedIndex=i?1:0});compare()}
+function compare(){let x=vals(a.value),y=vals(b.value),names=['Gol fatti medi','Gol subiti medi','Tiri medi','Tiri concessi medi','Possesso medio (%)','Indice forma (demo)'];document.querySelector('#comparison').innerHTML='<h3 style="margin-top:16px">'+a.value+' vs '+b.value+'</h3><table><tr><th>Indicatore</th><th>'+a.value+'</th><th>'+b.value+'</th></tr>'+names.map((n,i)=>`<tr><td>${n}</td><td>${x[i]}</td><td>${y[i]}</td></tr>`).join('')+'</table><p class="note">Confronto basato esclusivamente su valori inventati per mostrare il funzionamento dell’interfaccia.</p>'}
+league.addEventListener('change',fill);a.addEventListener('change',compare);b.addEventListener('change',compare);fill();
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==btn.dataset.tab))}));
+document.querySelector('#leagueList').innerHTML=Object.entries(data).map(([l,teams])=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${l}</b><p class="muted" style="margin:5px 0 0">${teams.join(' · ')}</p></div>`).join('');
+</script>
+</body></html>
