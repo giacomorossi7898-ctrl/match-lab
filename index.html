@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MATCH LAB</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#192840;--text:#eef4ff;--muted:#9eb0ca;--line:#2a3b55;--accent:#55c2a3;--blue:#6ca8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 20px 20px;background:linear-gradient(135deg,#14253c,#102d37);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}h1{font-size:30px;margin:0;letter-spacing:1px}header p{color:var(--muted);margin:6px 0 0}.tag{display:inline-block;margin-top:12px;padding:4px 9px;border:1px solid #477f77;border-radius:20px;color:#a8ead8;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0}nav button{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}nav button.active{background:#1d574d;border-color:var(--accent)}
+main{padding:8px 0 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.muted{color:var(--muted)}.big{font-size:28px;font-weight:750}.kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.bar{height:9px;border-radius:9px;background:#26364d;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--accent);border-radius:9px}
+h2{font-size:20px;margin:8px 0 14px}h3{font-size:16px;margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{font-size:12px;color:#a8ead8;background:#183b39;border-radius:20px;padding:4px 8px}
+select,input{background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}label{font-size:13px;color:var(--muted)}.btn{background:var(--accent);color:#08201b;border:0;border-radius:10px;padding:11px 15px;font-weight:750;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.panel{display:none}.panel.active{display:block}.note{font-size:13px;color:var(--muted);border-left:3px solid var(--blue);padding:8px 12px;background:#111e31;border-radius:0 8px 8px 0}
+footer{padding:20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>⚽ MATCH LAB</h1><p>Laboratorio di analisi statistica calcistica</p><span class="tag">PROTOTIPO • DATI DIMOSTRATIVI</span></div></header>
+<div class="wrap">
+<nav aria-label="Navigazione">
+<button class="active" data-tab="home">Panoramica</button><button data-tab="match">Analisi partita</button><button data-tab="models">Modelli</button><button data-tab="leagues">Campionati</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<h2>Panoramica</h2>
+<div class="grid">
+<div class="card"><div class="kicker">Partite nel database demo</div><div class="big">24</div><div class="muted">Dati di esempio</div></div>
+<div class="card"><div class="kicker">Campionati</div><div class="big">5</div><div class="muted">Principali leghe europee</div></div>
+<div class="card"><div class="kicker">Modelli didattici</div><div class="big">3</div><div class="muted">Poisson, Elo, forma</div></div>
+</div>
+<div class="card"><h3>Forma recente — esempio</h3><div class="row"><span>Squadra A</span><strong>4V · 1N · 1P</strong></div><div class="bar"><span style="width:72%"></span></div><br><div class="row"><span>Squadra B</span><strong>2V · 2N · 2P</strong></div><div class="bar"><span style="width:50%"></span></div></div>
+<p class="note">Tutti i numeri presenti in questa versione sono inventati a scopo dimostrativo: non sono risultati live né dati ufficiali.</p>
+</section>
+<section id="match" class="panel">
+<h2>Analisi partita</h2>
+<div class="card">
+<label for="homeTeam">Squadra casa</label><select id="homeTeam"><option>Squadra A</option><option>Squadra C</option><option>Squadra E</option></select>
+<label for="awayTeam">Squadra ospite</label><select id="awayTeam"><option>Squadra B</option><option>Squadra D</option><option>Squadra F</option></select>
+<button class="btn" id="analyze">Mostra confronto demo</button>
+</div>
+<div class="grid" id="comparison"><div class="card"><div class="kicker">Media gol fatti (demo)</div><div class="big">1,8</div><div class="muted">Squadra casa</div></div><div class="card"><div class="kicker">Media gol subiti (demo)</div><div class="big">1,2</div><div class="muted">Squadra ospite</div></div></div>
+<p class="note">Il confronto è un esempio per imparare a leggere le statistiche. Non genera pronostici o indicazioni di scommessa.</p>
+</section>
+<section id="models" class="panel">
+<h2>Modelli statistici</h2>
+<div class="grid">
+<div class="card"><h3>Poisson</h3><p class="muted">Modello matematico che descrive il numero di eventi in un intervallo, qui usato come esempio per conteggi di gol.</p></div>
+<div class="card"><h3>Elo</h3><p class="muted">Sistema di valutazione relativa della forza delle squadre, aggiornabile dopo ogni partita.</p></div>
+<div class="card"><h3>Forma recente</h3><p class="muted">Riepilogo delle ultime partite, distinguendo risultati in casa e in trasferta.</p></div>
+</div>
+</section>
+<section id="leagues" class="panel">
+<h2>Campionati disponibili nel progetto</h2>
+<div class="card"><table><thead><tr><th>Campionato</th><th>Paese</th><th>Stato</th></tr></thead><tbody><tr><td>Serie A</td><td>Italia</td><td>Demo</td></tr><tr><td>Premier League</td><td>Inghilterra</td><td>Demo</td></tr><tr><td>La Liga</td><td>Spagna</td><td>Demo</td></tr><tr><td>Bundesliga</td><td>Germania</td><td>Demo</td></tr><tr><td>Ligue 1</td><td>Francia</td><td>Demo</td></tr></tbody></table></div>
+<p class="note">Per avere dati aggiornati servirà in seguito collegare una fonte dati autorizzata e verificarne copertura e condizioni d'uso.</p>
+</section>
+</main>
+</div>
+<footer>MATCH LAB · Prototipo didattico · Nessun dato in tempo reale</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+}));
+document.getElementById('analyze').addEventListener('click',()=>{
+ const h=document.getElementById('homeTeam').value, a=document.getElementById('awayTeam').value;
+ if(h===a){alert('Scegli due squadre diverse.');return;}
+ document.getElementById('comparison').innerHTML=`<div class="card"><div class="kicker">Media gol fatti (demo)</div><div class="big">1,8</div><div class="muted">${h}</div></div><div class="card"><div class="kicker">Media gol subiti (demo)</div><div class="big">1,2</div><div class="muted">${a}</div></div>`;
+});
+</script>
+</body></html>
